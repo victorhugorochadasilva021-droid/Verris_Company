@@ -2,7 +2,7 @@
 
 A **Verris Company** é um projeto de e-commerce desenvolvido com foco na comercialização de tênis, buscando oferecer uma experiência de navegação moderna, intuitiva e organizada.
 
-O projeto utiliza tecnologias como **HTML, CSS, JavaScript, Python e Django**, com o objetivo de desenvolver uma loja virtual funcional, incluindo catálogo de produtos, seleção de tamanhos, carrinho de compras e gerenciamento de pedidos.
+O projeto utiliza tecnologias como **HTML, CSS, Python e Django**, com o objetivo de desenvolver uma loja virtual funcional, incluindo catálogo de produtos, seleção de tamanhos, carrinho de compras e gerenciamento de pedidos.
 
 ### Funcionalidades
 - Catálogo de tênis.
