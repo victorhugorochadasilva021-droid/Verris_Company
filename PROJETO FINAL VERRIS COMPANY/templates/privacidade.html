@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade | Verris Company</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #111827;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, .05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border: 2px solid #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            font-style: italic;
+            transform: skew(-8deg);
+            margin-right: 10px;
+            color: #111827;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-title {
+            color: #111827;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .logo-subtitle {
+            color: #6b7280;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-top: 4px;
+        }
+
+        .navbar .nav-link {
+            color: #374151;
+            font-weight: 600;
+        }
+
+        .navbar .nav-link:hover {
+            color: #006eff;
+        }
+
+        .page-header {
+            padding: 65px 15px 40px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .privacy-section {
+            padding: 15px 0 75px;
+        }
+
+        .privacy-content {
+            background: #fff;
+            border: 1px solid #e8edf5;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, .04);
+        }
+
+        .privacy-content h2 {
+            font-size: 21px;
+            font-weight: 800;
+            margin: 32px 0 12px;
+        }
+
+        .privacy-content h2:first-child {
+            margin-top: 0;
+        }
+
+        .privacy-content p,
+        .privacy-content li {
+            color: #596579;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .privacy-content ul {
+            padding-left: 22px;
+        }
+
+        .updated {
+            display: inline-block;
+            background: #eaf2ff;
+            color: #006eff;
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .footer {
+            background: #111827;
+            color: #d1d5db;
+            padding: 45px 0 20px;
+        }
+
+        .footer h5 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .footer a {
+            color: #9ca3af;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .footer a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            margin-top: 30px;
+            padding-top: 18px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .privacy-content {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <div class="logo-icon">V</div>
+                <div class="logo-text">
+                    <span class="logo-title">VERRIS</span>
+                    <span class="logo-subtitle">COMPANY</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'produtos-list' %}">Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'pagina' 'promocoes' %}">Promoções</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'carrinho' %}">
+                            <i class="fas fa-shopping-cart"></i> Carrinho
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- CABEÇALHO -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Política de Privacidade</h1>
+            <p>
+                Saiba como as informações fornecidas durante a utilização
+                da plataforma Verris Company são tratadas.
+            </p>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO -->
+    <main class="privacy-section">
+        <div class="container">
+
+            <article class="privacy-content">
+
+                <span class="updated">
+                    <i class="fas fa-shield-alt me-2"></i>
+                    Política de Privacidade
+                </span>
+
+                <p>
+                    A Verris Company valoriza a privacidade dos seus utilizadores.
+                    Esta política apresenta informações gerais sobre a recolha,
+                    utilização, armazenamento e proteção de dados no contexto
+                    da utilização da plataforma.
+                </p>
+
+                <h2>1. Informações que podem ser recolhidas</h2>
+
+                <p>
+                    Dependendo das funcionalidades utilizadas e da implementação
+                    técnica da plataforma, poderão ser solicitadas informações como:
+                </p>
+
+                <ul>
+                    <li>Nome e sobrenome.</li>
+                    <li>Endereço de e-mail.</li>
+                    <li>Nome de utilizador.</li>
+                    <li>Informações fornecidas voluntariamente em formulários.</li>
+                    <li>Informações relacionadas com a utilização do carrinho.</li>
+                </ul>
+
+                <h2>2. Como as informações podem ser utilizadas</h2>
+
+                <p>
+                    As informações fornecidas poderão ser utilizadas para:
+                </p>
+
+                <ul>
+                    <li>Permitir o funcionamento das funcionalidades da plataforma.</li>
+                    <li>Facilitar a identificação e gestão de contas.</li>
+                    <li>Organizar produtos adicionados ao carrinho.</li>
+                    <li>Responder a solicitações enviadas pelos utilizadores.</li>
+                    <li>Melhorar a experiência de navegação.</li>
+                </ul>
+
+                <h2>3. Armazenamento de informações</h2>
+
+                <p>
+                    Os dados tratados pela plataforma dependem dos recursos
+                    efetivamente implementados no sistema. Funcionalidades como
+                    cadastro, autenticação e envio de formulários necessitam
+                    de processamento e armazenamento próprios.
+                </p>
+
+                <h2>4. Proteção dos dados</h2>
+
+                <p>
+                    São recomendadas medidas técnicas e organizacionais adequadas
+                    para proteger as informações contra acessos não autorizados,
+                    alterações indevidas ou divulgação inadequada.
+                </p>
+
+                <h2>5. Partilha de informações</h2>
+
+                <p>
+                    As informações pessoais não devem ser partilhadas com terceiros
+                    sem uma finalidade legítima e uma base legal aplicável,
+                    ressalvadas as hipóteses previstas na legislação.
+                </p>
+
+                <h2>6. Cookies e tecnologias semelhantes</h2>
+
+                <p>
+                    A plataforma poderá utilizar cookies ou recursos semelhantes
+                    para manter funcionalidades, como a sessão do utilizador
+                    e o funcionamento do carrinho.
+                </p>
+
+                <h2>7. Direitos dos utilizadores</h2>
+
+                <p>
+                    Nos termos da legislação aplicável, os titulares de dados
+                    poderão ter direitos relacionados com as suas informações,
+                    incluindo:
+                </p>
+
+                <ul>
+                    <li>Solicitar confirmação sobre o tratamento de dados.</li>
+                    <li>Solicitar acesso às informações pessoais.</li>
+                    <li>Solicitar correção de dados incompletos ou desatualizados.</li>
+                    <li>Solicitar informações sobre o tratamento realizado.</li>
+                    <li>Solicitar eliminação de dados, quando aplicável.</li>
+                </ul>
+
+                <h2>8. Segurança da conta</h2>
+
+                <p>
+                    Caso exista uma conta ativa, o utilizador deverá manter
+                    as suas credenciais em segurança e evitar partilhar
+                    informações de acesso com terceiros.
+                </p>
+
+                <h2>9. Ligações externas</h2>
+
+                <p>
+                    A plataforma poderá apresentar ligações para sites externos.
+                    A Verris Company não controla necessariamente as políticas
+                    de privacidade ou práticas desses serviços.
+                </p>
+
+                <h2>10. Alterações desta política</h2>
+
+                <p>
+                    Esta política poderá ser atualizada para refletir alterações
+                    técnicas, operacionais ou legais. A versão disponibilizada
+                    nesta página deverá ser consultada periodicamente.
+                </p>
+
+                <h2>11. Contacto</h2>
+
+                <p>
+                    Para questões relacionadas com privacidade e proteção de dados,
+                    utilize a página de contacto da Verris Company.
+                </p>
+
+                <a href="{% url 'pagina' 'contato' %}"
+                    class="btn btn-primary rounded-3 mt-2">
+                    Entrar em contato
+                    <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+
+            </article>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <h5>VERRIS COMPANY</h5>
+                    <p class="small">
+                        Estilo, autenticidade e qualidade.
+                        Encontre os modelos que combinam contigo.
+                    </p>
+                </div>
+
+                <div class="col-md-2">
+                    <h5>Explorar</h5>
+                    <a href="{% url 'home' %}">Início</a>
+                    <a href="{% url 'produtos-list' %}">Produtos</a>
+                    <a href="{% url 'pagina' 'promocoes' %}">Promoções</a>
+                    <a href="{% url 'pagina' 'sobre' %}">Sobre nós</a>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Atendimento</h5>
+                    <a href="{% url 'pagina' 'contato' %}">Contato</a>
+                    <a href="{% url 'pagina' 'suporte' %}">Suporte</a>
+                    <a href="{% url 'pagina' 'termos' %}">Termos de Uso</a>
+                    <a href="{% url 'pagina' 'privacidade' %}">Privacidade</a>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Minha conta</h5>
+                    <a href="{% url 'pagina' 'perfil' %}">Meu perfil</a>
+                    <a href="{% url 'pagina' 'favoritos' %}">Favoritos</a>
+                    <a href="{% url 'carrinho' %}">Carrinho</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 Verris Company. Todos os direitos reservados.
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1014 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verris Company | Sneakers & Streetwear</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --azul: #006eff;
+            --azul-claro: #1685ff;
+            --texto: #111827;
+            --cinza: #6b7280;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7fb;
+            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .top-bar {
+            background: #05070b;
+            color: white;
+            text-align: center;
+            padding: 9px 15px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .top-bar span {
+            color: #48a5ff;
+            font-weight: 800;
+        }
+
+        .main-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.92);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(0,0,0,.07);
+        }
+
+        .navbar {
+            min-height: 78px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border: 2px solid #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            font-style: italic;
+            transform: skew(-8deg);
+            margin-right: 10px;
+            color: #111827;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-title {
+            color: #111827;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .logo-subtitle {
+            color: #6b7280;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-top: 4px;
+        }
+
+        .navbar-nav {
+            gap: 8px;
+        }
+
+        .nav-link {
+            color: #202733 !important;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 9px 12px !important;
+            transition: .25s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--azul) !important;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-icons a {
+            color: #111827;
+            font-size: 18px;
+            transition: .25s;
+        }
+
+        .header-icons a:hover {
+            color: var(--azul);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            min-height: 590px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 75% 45%, rgba(0,119,255,.35), transparent 32%),
+                radial-gradient(circle at 20% 80%, rgba(0,80,255,.15), transparent 35%),
+                linear-gradient(120deg, #020711, #061a38 60%, #020711);
+            color: white;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            right: -150px;
+            top: -180px;
+            border-radius: 50%;
+            background: rgba(0,119,255,.15);
+            filter: blur(90px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 80px 0;
+        }
+
+        .hero-label {
+            display: inline-block;
+            color: #58aaff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            max-width: 700px;
+            font-size: clamp(45px, 7vw, 82px);
+            font-weight: 900;
+            line-height: .98;
+            letter-spacing: -3px;
+            margin-bottom: 25px;
+        }
+
+        .hero-title span {
+            color: #1685ff;
+            text-shadow: 0 0 30px rgba(0,132,255,.3);
+        }
+
+        .hero-description {
+            max-width: 500px;
+            color: #aab8cd;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 48px;
+            padding: 0 22px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .25s;
+        }
+
+        .hero-btn-primary {
+            background: var(--azul);
+            color: white;
+            border: 1px solid var(--azul);
+        }
+
+        .hero-btn-primary:hover {
+            background: #0055cc;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,110,255,.3);
+        }
+
+        .hero-btn-outline {
+            color: white;
+            border: 1px solid rgba(255,255,255,.35);
+            background: rgba(255,255,255,.04);
+        }
+
+        .hero-btn-outline:hover {
+            color: white;
+            background: rgba(255,255,255,.12);
+            transform: translateY(-3px);
+        }
+
+        .benefits {
+            padding: 25px 0;
+            background: white;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            padding: 10px;
+        }
+
+        .benefit-icon {
+            color: var(--azul);
+            font-size: 23px;
+        }
+
+        .benefit-item strong {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .benefit-item span {
+            display: block;
+            color: var(--cinza);
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .section-label {
+            color: var(--azul);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 900;
+            margin: 8px 0 0;
+        }
+
+        .section-description {
+            color: var(--cinza);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .view-all {
+            color: var(--azul);
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .view-all:hover {
+            color: #004db8;
+        }
+
+        .product-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border: 1px solid rgba(0,0,0,.06);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(0,110,255,.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,.09);
+        }
+
+        .product-image {
+            height: 230px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, #edf4ff, #f8fafc 70%);
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: .3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.06);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            background: #071a38;
+            color: #68b5ff;
+            padding: 6px 9px;
+            border-radius: 5px;
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 18px;
+        }
+
+        .product-category {
+            color: var(--azul);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .product-name {
+            color: var(--texto);
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            color: var(--cinza);
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 13px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .product-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--azul);
+            color: white;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-top: auto;
+            transition: .25s;
+        }
+
+        .product-button:hover {
+            background: #0055cc;
+            color: white;
+        }
+
+        .empty-products {
+            background: white;
+            border: 1px solid #e8edf4;
+            border-radius: 15px;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .empty-products i {
+            font-size: 35px;
+            color: var(--azul);
+            margin-bottom: 15px;
+        }
+
+        .empty-products h3 {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .empty-products p {
+            color: var(--cinza);
+            font-size: 13px;
+        }
+
+        .collection-banner {
+            position: relative;
+            overflow: hidden;
+            padding: 65px 0;
+            background:
+                radial-gradient(circle at 85% 50%, rgba(0,119,255,.27), transparent 30%),
+                linear-gradient(120deg, #020711, #071a36);
+            color: white;
+        }
+
+        .collection-banner h2 {
+            font-size: clamp(30px, 5vw, 48px);
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .collection-banner h2 span {
+            color: #1685ff;
+        }
+
+        .collection-banner p {
+            color: #aab8cd;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 540px;
+            margin-bottom: 25px;
+        }
+
+        .collection-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            background: var(--azul);
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: .25s;
+        }
+
+        .collection-link:hover {
+            color: white;
+            background: #0055cc;
+            transform: translateY(-3px);
+        }
+
+        .about-section {
+            padding: 80px 0;
+        }
+
+        .about-card {
+            background: white;
+            border: 1px solid #edf0f4;
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 10px 35px rgba(0,0,0,.04);
+        }
+
+        .about-card h2 {
+            font-size: 30px;
+            font-weight: 900;
+            margin: 12px 0;
+        }
+
+        .about-card p {
+            color: var(--cinza);
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        .about-link {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            color: var(--azul);
+            font-size: 13px;
+            font-weight: 800;
+            margin-top: 10px;
+        }
+
+        footer {
+            background: #05070b;
+            color: white;
+            padding: 60px 0 25px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .footer-description {
+            color: #9ca3af;
+            font-size: 13px;
+            line-height: 1.7;
+            max-width: 320px;
+        }
+
+        .footer-title {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .footer-links a:hover {
+            color: #50a7ff;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.08);
+            margin-top: 45px;
+            padding-top: 20px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        @media (max-width: 991px) {
+            .hero {
+                min-height: 500px;
+            }
+
+            .navbar-collapse {
+                padding: 15px 0;
+            }
+
+            .header-icons {
+                margin-top: 12px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                min-height: 470px;
+            }
+
+            .hero-title {
+                letter-spacing: -2px;
+            }
+
+            .section {
+                padding: 55px 0;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+
+            .about-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        VERRIS COMPANY <span>•</span> SNEAKERS, ESTILO E QUALIDADE
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg">
+
+                <a href="{% url 'home' %}" class="brand">
+                    <div class="logo-icon">V</div>
+                    <div class="logo-text">
+                        <span class="logo-title">VERRIS</span>
+                        <span class="logo-subtitle">COMPANY</span>
+                    </div>
+                </a>
+
+                <button class="navbar-toggler border-0 shadow-none"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNav"
+                    aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'home' %}">Início</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'produtos-list' %}">Produtos</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'pagina' 'promocoes' %}">Promoções</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'pagina' 'sobre' %}">Sobre</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'pagina' 'blog' %}">Blog</a>
+                        </li>
+                    </ul>
+
+                    <div class="header-icons">
+                        <a href="{% url 'pagina' 'perfil' %}" title="Perfil">
+                            <i class="fa-regular fa-user"></i>
+                        </a>
+
+                        <a href="{% url 'pagina' 'favoritos' %}" title="Favoritos">
+                            <i class="fa-regular fa-heart"></i>
+                        </a>
+
+                        <a href="{% url 'carrinho' %}" title="Carrinho">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+
+                    <span class="hero-label">
+                        VERRIS COMPANY / NEW COLLECTION
+                    </span>
+
+                    <h1 class="hero-title">
+                        YOUR STYLE.<br>
+                        YOUR <span>IDENTITY.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Descubra uma seleção de sneakers e modelos
+                        que combinam estilo, personalidade e qualidade.
+                        Encontre seu próximo par na Verris Company.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="{% url 'produtos-list' %}" class="hero-btn hero-btn-primary">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            Explorar produtos
+                        </a>
+
+                        <a href="{% url 'pagina' 'sobre' %}" class="hero-btn hero-btn-outline">
+                            Conheça a Verris
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="benefits">
+            <div class="container">
+                <div class="row g-3">
+
+                    <div class="col-12 col-md-4">
+                        <div class="benefit-item">
+                            <i class="fa-solid fa-truck-fast benefit-icon"></i>
+
+                            <div>
+                                <strong>Envio para todo o Brasil</strong>
+                                <span>Consulte as condições de entrega</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="benefit-item">
+                            <i class="fa-solid fa-shield-halved benefit-icon"></i>
+
+                            <div>
+                                <strong>Experiência segura</strong>
+                                <span>Seus dados protegidos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="benefit-item">
+                            <i class="fa-solid fa-headset benefit-icon"></i>
+
+                            <div>
+                                <strong>Atendimento</strong>
+                                <span>Suporte ao cliente</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">VERRIS / COLLECTION</span>
+
+                        <h2 class="section-title">
+                            Produtos em destaque
+                        </h2>
+
+                        <p class="section-description">
+                            Confira alguns dos modelos disponíveis em nossa loja.
+                        </p>
+                    </div>
+
+                    <a href="{% url 'produtos-list' %}" class="view-all">
+                        Ver todos os produtos
+                        <i class="fa-solid fa-arrow-right ms-1"></i>
+                    </a>
+
+                </div>
+
+                <div class="row g-4">
+
+                    {% for produto in produtos %}
+
+                        <div class="col-12 col-md-6 col-lg-3">
+
+                            <div class="product-card">
+
+                                <div class="product-image">
+
+                                    <span class="product-badge">
+                                        {{ produto.categoria }}
+                                    </span>
+
+                                    <img
+                                        src="{{ produto.imagem_url }}"
+                                        alt="{{ produto.nome }}"
+                                        loading="lazy">
+
+                                </div>
+
+                                <div class="product-info">
+
+                                    <div class="product-category">
+                                        {{ produto.categoria }}
+                                    </div>
+
+                                    <h3 class="product-name">
+                                        {{ produto.nome }}
+                                    </h3>
+
+                                    <p class="product-description">
+                                        {{ produto.descricao|truncatewords:12 }}
+                                    </p>
+
+                                    <div class="product-price">
+                                        R$ {{ produto.preco|floatformat:2 }}
+                                    </div>
+
+                                    <a
+                                        href="{% url 'detalhe_produto' produto.id %}"
+                                        class="product-button">
+
+                                        <i class="fa-solid fa-eye"></i>
+                                        Ver produto
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="col-12">
+                            <div class="empty-products">
+
+                                <i class="fa-solid fa-box-open d-block"></i>
+
+                                <h3>Nenhum produto cadastrado</h3>
+
+                                <p>
+                                    Os produtos adicionados ao painel administrativo
+                                    aparecerão automaticamente nesta página.
+                                </p>
+
+                            </div>
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="collection-banner">
+            <div class="container">
+
+                <span class="section-label">
+                    VERRIS COMPANY / DISCOVER
+                </span>
+
+                <h2>
+                    ENCONTRE SEU <span>PRÓXIMO PAR.</span>
+                </h2>
+
+                <p>
+                    Explore nossa coleção e descubra modelos selecionados
+                    para diferentes estilos. Acesse todos os produtos
+                    disponíveis na Verris Company.
+                </p>
+
+                <a href="{% url 'produtos-list' %}" class="collection-link">
+                    Explorar coleção
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="container">
+
+                <div class="about-card">
+
+                    <span class="section-label">
+                        ABOUT VERRIS
+                    </span>
+
+                    <h2>
+                        Mais que produtos. Uma identidade.
+                    </h2>
+
+                    <p>
+                        A Verris Company é uma loja voltada para quem valoriza
+                        estilo, personalidade e qualidade. Nosso objetivo é
+                        oferecer uma experiência simples e organizada para
+                        encontrar os modelos que combinam com você.
+                    </p>
+
+                    <a href="{% url 'pagina' 'sobre' %}" class="about-link">
+                        Conheça nossa história
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="footer-logo">VERRIS</div>
+
+                    <p class="footer-description">
+                        Sneakers, estilo e qualidade.
+                        Encontre seu próximo par na Verris Company.
+                    </p>
+
+                </div>
+
+                <div class="col-6 col-lg-2">
+
+                    <div class="footer-title">LINKS</div>
+
+                    <ul class="footer-links">
+                        <li><a href="{% url 'home' %}">Início</a></li>
+                        <li><a href="{% url 'produtos-list' %}">Produtos</a></li>
+                        <li><a href="{% url 'pagina' 'promocoes' %}">Promoções</a></li>
+                        <li><a href="{% url 'pagina' 'sobre' %}">Sobre</a></li>
+                    </ul>
+
+                </div>
+
+                <div class="col-6 col-lg-2">
+
+                    <div class="footer-title">ATENDIMENTO</div>
+
+                    <ul class="footer-links">
+                        <li><a href="{% url 'pagina' 'contato' %}">Contato</a></li>
+                        <li><a href="{% url 'pagina' 'suporte' %}">Suporte</a></li>
+                        <li><a href="{% url 'pagina' 'termos' %}">Termos de uso</a></li>
+                        <li><a href="{% url 'pagina' 'privacidade' %}">Privacidade</a></li>
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="footer-title">CONTATO</div>
+
+                    <ul class="footer-links">
+                        <li>
+                            <a href="mailto:victorhugorochadasilva021@gmail.com">
+                                <i class="fa-solid fa-envelope me-2"></i>
+                                E-mail
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="tel:+5524992582209">
+                                <i class="fa-solid fa-phone me-2"></i>
+                                +55 (24) 99258-2209
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 Verris Company. Todos os direitos reservados.
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

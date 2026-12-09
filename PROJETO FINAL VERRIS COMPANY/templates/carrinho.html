@@ -1,0 +1,974 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Carrinho - Verris Company</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --azul: #006eff;
+            --azul-claro: #1685ff;
+            --texto: #111827;
+            --cinza: #6b7280;
+            --fundo: #f5f7fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(0,123,255,.08), transparent 30%),
+                #f5f7fb;
+            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .top-bar {
+            background: #05070b;
+            color: white;
+            text-align: center;
+            padding: 9px 15px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .top-bar span {
+            color: #3b9cff;
+            font-weight: 800;
+        }
+
+        .main-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.90);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(0,0,0,.08);
+        }
+
+        .navbar {
+            min-height: 78px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border: 2px solid #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            font-style: italic;
+            transform: skew(-8deg);
+            margin-right: 10px;
+            color: #111827;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-title {
+            color: #111827;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .logo-subtitle {
+            color: #6b7280;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-top: 4px;
+        }
+
+        .nav-link {
+            color: #202733 !important;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 7px;
+            transition: .25s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--azul) !important;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-icons a {
+            color: #111827;
+            font-size: 18px;
+            transition: .25s;
+        }
+
+        .header-icons a:hover {
+            color: var(--azul);
+            transform: translateY(-2px);
+        }
+
+        .page-heading {
+            padding: 55px 0 35px;
+        }
+
+        .page-label {
+            color: var(--azul);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .page-title {
+            font-size: 38px;
+            font-weight: 900;
+            margin: 10px 0;
+        }
+
+        .page-description {
+            color: var(--cinza);
+            font-size: 14px;
+        }
+
+        .cart-section {
+            padding: 0 0 85px;
+        }
+
+        .cart-card {
+            background: rgba(255,255,255,.90);
+            border: 1px solid rgba(0,0,0,.07);
+            border-radius: 18px;
+            box-shadow: 0 12px 40px rgba(0,0,0,.05);
+            padding: 25px;
+        }
+
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #edf0f4;
+            margin-bottom: 10px;
+        }
+
+        .cart-header h2 {
+            font-size: 19px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .cart-count {
+            color: var(--cinza);
+            font-size: 13px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 130px minmax(0, 1fr) auto;
+            gap: 22px;
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-image {
+            width: 130px;
+            height: 125px;
+            background: linear-gradient(145deg, #f7f9fc, #eaf0f8);
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .item-category {
+            color: var(--azul);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .item-name {
+            color: var(--texto);
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .item-info {
+            color: var(--cinza);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .item-info strong {
+            color: #374151;
+        }
+
+        .item-price {
+            font-size: 17px;
+            font-weight: 900;
+            margin-top: 9px;
+        }
+
+        .item-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 15px;
+        }
+
+        .quantity-form {
+            display: flex;
+            align-items: center;
+            border: 1px solid #dce2ea;
+            border-radius: 9px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .quantity-input {
+            width: 58px;
+            height: 38px;
+            border: none;
+            outline: none;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .quantity-update {
+            height: 38px;
+            padding: 0 11px;
+            border: none;
+            background: #f1f5f9;
+            color: #374151;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .quantity-update:hover {
+            background: var(--azul);
+            color: white;
+        }
+
+        .remove-btn {
+            background: transparent;
+            border: none;
+            color: #ef4444;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .remove-btn:hover {
+            color: #b91c1c;
+        }
+
+        .cart-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 20px;
+        }
+
+        .continue-link {
+            color: var(--azul);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .clear-btn {
+            border: none;
+            background: transparent;
+            color: #ef4444;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .clear-btn:hover {
+            color: #b91c1c;
+        }
+
+        .summary-card {
+            background: rgba(255,255,255,.94);
+            border: 1px solid rgba(0,0,0,.07);
+            border-radius: 18px;
+            box-shadow: 0 12px 40px rgba(0,0,0,.05);
+            padding: 25px;
+            position: sticky;
+            top: 105px;
+        }
+
+        .summary-title {
+            font-size: 19px;
+            font-weight: 800;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #edf0f4;
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--cinza);
+            font-size: 13px;
+        }
+
+        .summary-row strong {
+            color: var(--texto);
+        }
+
+        .summary-total {
+            border-top: 1px solid #edf0f4;
+            padding-top: 18px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-total span {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .summary-total strong {
+            color: var(--azul);
+            font-size: 23px;
+            font-weight: 900;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            min-height: 50px;
+            margin-top: 23px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #006eff, #008cff);
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: not-allowed;
+            opacity: .65;
+        }
+
+        .checkout-note {
+            color: var(--cinza);
+            font-size: 11px;
+            line-height: 1.6;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .security-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f5f9ff;
+            border: 1px solid #e3efff;
+            border-radius: 10px;
+            padding: 13px;
+            margin-top: 20px;
+        }
+
+        .security-info i {
+            color: var(--azul);
+            font-size: 19px;
+        }
+
+        .security-info span {
+            color: #526174;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .empty-cart-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #edf5ff;
+            color: var(--azul);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin: 0 auto 25px;
+        }
+
+        .empty-cart h2 {
+            font-size: 23px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .empty-cart p {
+            color: var(--cinza);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .empty-cart a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--azul);
+            color: white;
+            padding: 13px 25px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .25s;
+        }
+
+        .empty-cart a:hover {
+            background: #0055cc;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #05070b;
+            color: white;
+            padding: 60px 0 25px;
+            border-top: 1px solid rgba(0,110,255,.2);
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .footer-description {
+            color: #9ca3af;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .footer-title {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .footer-links a:hover {
+            color: #50a7ff;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.08);
+            margin-top: 45px;
+            padding-top: 20px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        @media (max-width: 991px) {
+            .summary-card {
+                position: static;
+                margin-top: 25px;
+            }
+
+            .navbar-collapse {
+                padding: 15px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-heading {
+                padding: 35px 0 25px;
+            }
+
+            .page-title {
+                font-size: 30px;
+            }
+
+            .cart-card {
+                padding: 17px;
+            }
+
+            .cart-item {
+                grid-template-columns: 90px minmax(0, 1fr);
+                gap: 13px;
+                align-items: start;
+            }
+
+            .item-image {
+                width: 90px;
+                height: 95px;
+            }
+
+            .item-name {
+                font-size: 14px;
+            }
+
+            .item-actions {
+                grid-column: 2;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                margin-top: -3px;
+            }
+
+            .quantity-input {
+                width: 42px;
+            }
+
+            .cart-bottom {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        VERRIS COMPANY <span>•</span> SUA PRÓXIMA ESCOLHA COMEÇA AQUI
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg">
+
+                <a href="{% url 'home' %}" class="brand">
+                    <div class="logo-icon">V</div>
+                    <div class="logo-text">
+                        <span class="logo-title">VERRIS</span>
+                        <span class="logo-subtitle">COMPANY</span>
+                    </div>
+                </a>
+
+                <button class="navbar-toggler border-0 shadow-none"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNav"
+                    aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'home' %}">Início</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'produtos-list' %}">Produtos</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'pagina' 'promocoes' %}">Promoções</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'pagina' 'sobre' %}">Sobre</a>
+                        </li>
+                    </ul>
+
+                    <div class="header-icons">
+                        <a href="{% url 'pagina' 'perfil' %}" title="Perfil">
+                            <i class="fa-regular fa-user"></i>
+                        </a>
+
+                        <a href="{% url 'pagina' 'favoritos' %}" title="Favoritos">
+                            <i class="fa-regular fa-heart"></i>
+                        </a>
+
+                        <a href="{% url 'carrinho' %}" title="Carrinho">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-heading">
+            <div class="container">
+                <span class="page-label">VERRIS / SHOPPING BAG</span>
+
+                <h1 class="page-title">
+                    Meu carrinho
+                </h1>
+
+                <p class="page-description">
+                    Confira seus produtos antes de continuar.
+                </p>
+            </div>
+        </section>
+
+        <section class="cart-section">
+            <div class="container">
+
+                {% if produtos_carrinho %}
+
+                    <div class="row g-4">
+
+                        <div class="col-lg-8">
+
+                            <div class="cart-card">
+
+                                <div class="cart-header">
+                                    <h2>Seus produtos</h2>
+
+                                    <span class="cart-count">
+                                        {{ quantidade_total }} item(ns)
+                                    </span>
+                                </div>
+
+                                {% for item in produtos_carrinho %}
+
+                                    <div class="cart-item">
+
+                                        <div class="item-image">
+                                            <img
+                                                src="{{ item.produto.imagem_url }}"
+                                                alt="{{ item.produto.nome }}">
+                                        </div>
+
+                                        <div class="item-details">
+
+                                            <div class="item-category">
+                                                {{ item.produto.categoria }}
+                                            </div>
+
+                                            <h3 class="item-name">
+                                                {{ item.produto.nome }}
+                                            </h3>
+
+                                            <p class="item-info">
+                                                Tamanho:
+                                                <strong>{{ item.tamanho }}</strong>
+                                            </p>
+
+                                            <p class="item-info">
+                                                Preço unitário:
+                                                <strong>
+                                                    R$ {{ item.produto.preco|floatformat:2 }}
+                                                </strong>
+                                            </p>
+
+                                            <div class="item-price">
+                                                R$ {{ item.subtotal|floatformat:2 }}
+                                            </div>
+
+                                        </div>
+
+                                        <div class="item-actions">
+
+                                            <form
+                                                method="POST"
+                                                action="{% url 'atualizar_quantidade' item.chave %}"
+                                                class="quantity-form">
+
+                                                {% csrf_token %}
+
+                                                <input
+                                                    type="number"
+                                                    class="quantity-input"
+                                                    name="quantidade"
+                                                    value="{{ item.quantidade }}"
+                                                    min="1"
+                                                    max="99"
+                                                    aria-label="Quantidade">
+
+                                                <button
+                                                    type="submit"
+                                                    class="quantity-update"
+                                                    title="Atualizar quantidade">
+                                                    Atualizar
+                                                </button>
+
+                                            </form>
+
+                                            <form
+                                                method="POST"
+                                                action="{% url 'remover_do_carrinho' item.chave %}">
+
+                                                {% csrf_token %}
+
+                                                <button
+                                                    type="submit"
+                                                    class="remove-btn">
+
+                                                    <i class="fa-solid fa-trash-can me-1"></i>
+                                                    Remover
+
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </div>
+
+                                {% endfor %}
+
+                                <div class="cart-bottom">
+
+                                    <a href="{% url 'produtos-list' %}" class="continue-link">
+                                        <i class="fa-solid fa-arrow-left me-2"></i>
+                                        Continuar comprando
+                                    </a>
+
+                                    <form
+                                        method="POST"
+                                        action="{% url 'limpar_carrinho' %}"
+                                        onsubmit="return confirm('Deseja realmente remover todos os produtos do carrinho?');">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit" class="clear-btn">
+                                            <i class="fa-solid fa-trash-can me-1"></i>
+                                            Limpar carrinho
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-4">
+
+                            <div class="summary-card">
+
+                                <h2 class="summary-title">
+                                    Resumo do pedido
+                                </h2>
+
+                                <div class="summary-row">
+                                    <span>Quantidade de itens</span>
+                                    <strong>{{ quantidade_total }}</strong>
+                                </div>
+
+                                <div class="summary-row">
+                                    <span>Subtotal</span>
+                                    <strong>
+                                        R$ {{ total|floatformat:2 }}
+                                    </strong>
+                                </div>
+
+                                <div class="summary-row">
+                                    <span>Frete</span>
+                                    <strong>A calcular</strong>
+                                </div>
+
+                                <div class="summary-total">
+                                    <span>Total parcial</span>
+
+                                    <strong>
+                                        R$ {{ total|floatformat:2 }}
+                                    </strong>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="checkout-btn"
+                                    disabled
+                                    title="Finalização de compra ainda não implementada">
+
+                                    <i class="fa-solid fa-lock me-2"></i>
+                                    Finalização indisponível
+
+                                </button>
+
+                                <p class="checkout-note">
+                                    A etapa de pagamento ainda não foi integrada.
+                                    O valor apresentado não inclui o frete.
+                                </p>
+
+                                <div class="security-info">
+                                    <i class="fa-solid fa-shield-halved"></i>
+
+                                    <span>
+                                        Seus produtos ficam guardados no carrinho
+                                        desta sessão.
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="cart-card">
+
+                        <div class="empty-cart">
+
+                            <div class="empty-cart-icon">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                            </div>
+
+                            <h2>Seu carrinho está vazio</h2>
+
+                            <p>
+                                Você ainda não adicionou nenhum produto.
+                                Explore nossa coleção e encontre seu próximo par.
+                            </p>
+
+                            <a href="{% url 'produtos-list' %}">
+                                <i class="fa-solid fa-store me-2"></i>
+                                Explorar produtos
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-logo">VERRIS</div>
+
+                    <p class="footer-description">
+                        Sneakers, estilo e qualidade.
+                        Encontre seu próximo par na Verris Company.
+                    </p>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">LINKS</div>
+
+                    <ul class="footer-links">
+                        <li><a href="{% url 'home' %}">Início</a></li>
+                        <li><a href="{% url 'produtos-list' %}">Produtos</a></li>
+                        <li><a href="{% url 'pagina' 'promocoes' %}">Promoções</a></li>
+                        <li><a href="{% url 'pagina' 'sobre' %}">Sobre</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">ATENDIMENTO</div>
+
+                    <ul class="footer-links">
+                        <li><a href="{% url 'pagina' 'contato' %}">Contato</a></li>
+                        <li><a href="{% url 'pagina' 'suporte' %}">Suporte</a></li>
+                        <li><a href="{% url 'pagina' 'termos' %}">Termos</a></li>
+                        <li><a href="{% url 'pagina' 'privacidade' %}">Privacidade</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="footer-title">CONTATO</div>
+
+                    <ul class="footer-links">
+                        <li>
+                            <a href="mailto:victorhugorochadasilva021@gmail.com">
+                                <i class="fa-solid fa-envelope me-2"></i>
+                                E-mail
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="tel:+5524992582209">
+                                <i class="fa-solid fa-phone me-2"></i>
+                                +55 (24) 99258-2209
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 Verris Company. Todos os direitos reservados.
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

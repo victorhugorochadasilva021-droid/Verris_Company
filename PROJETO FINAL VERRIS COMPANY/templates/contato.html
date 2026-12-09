@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato | Verris Company</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #111827;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border: 2px solid #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            font-style: italic;
+            transform: skew(-8deg);
+            margin-right: 10px;
+            color: #111827;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-title {
+            color: #111827;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .logo-subtitle {
+            color: #6b7280;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-top: 4px;
+        }
+
+        .navbar .nav-link {
+            color: #374151;
+            font-weight: 600;
+        }
+
+        .navbar .nav-link:hover {
+            color: #006eff;
+        }
+
+        .page-header {
+            padding: 65px 15px 45px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            max-width: 600px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .contact-section {
+            padding: 20px 0 75px;
+        }
+
+        .contact-card {
+            background: #fff;
+            border: 1px solid #e8edf5;
+            border-radius: 16px;
+            padding: 30px;
+            height: 100%;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.04);
+        }
+
+        .contact-card h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            min-width: 45px;
+            border-radius: 12px;
+            background: #eaf2ff;
+            color: #006eff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .contact-info h5 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .contact-info p {
+            font-size: 14px;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            border: 1px solid #dce3ed;
+            border-radius: 9px;
+            padding: 12px 14px;
+        }
+
+        .form-control:focus {
+            border-color: #006eff;
+            box-shadow: 0 0 0 3px rgba(0, 110, 255, 0.12);
+        }
+
+        textarea.form-control {
+            min-height: 145px;
+            resize: vertical;
+        }
+
+        .send-btn {
+            background: #006eff;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 13px 25px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .send-btn:hover {
+            background: #0055cc;
+        }
+
+        .footer {
+            background: #111827;
+            color: #d1d5db;
+            padding: 45px 0 20px;
+        }
+
+        .footer h5 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .footer a {
+            color: #9ca3af;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .footer a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            margin-top: 30px;
+            padding-top: 18px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .contact-card {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <div class="logo-icon">V</div>
+                <div class="logo-text">
+                    <span class="logo-title">VERRIS</span>
+                    <span class="logo-subtitle">COMPANY</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Início</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'produtos-list' %}">Produtos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'pagina' 'promocoes' %}">Promoções</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'carrinho' %}">
+                            <i class="fas fa-shopping-cart"></i> Carrinho
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- CABEÇALHO -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Entre em contato</h1>
+            <p>
+                Tem alguma dúvida, sugestão ou precisa de ajuda?
+                Envie uma mensagem para a equipe da Verris Company.
+            </p>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO -->
+    <main class="contact-section">
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- INFORMAÇÕES -->
+                <div class="col-lg-4">
+
+                    <div class="contact-card">
+                        <h3>Fale connosco</h3>
+
+                        <div class="contact-info">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+
+                            <div>
+                                <h5>E-mail</h5>
+                                <p>Entre em contato pelo nosso canal de atendimento.</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info">
+                            <div class="contact-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+
+                            <div>
+                                <h5>Atendimento</h5>
+                                <p>Estamos disponíveis para esclarecer suas dúvidas.</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+
+                            <div>
+                                <h5>Horário</h5>
+                                <p>Consulte os nossos canais para informações de atendimento.</p>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <h5 class="fw-bold mb-3">Precisa de ajuda?</h5>
+
+                        <p class="text-secondary small mb-3">
+                            Também podes consultar a nossa página de suporte.
+                        </p>
+
+                        <a href="{% url 'pagina' 'suporte' %}"
+                            class="btn btn-outline-primary rounded-3">
+                            Acessar suporte
+                            <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- FORMULÁRIO -->
+                <div class="col-lg-8">
+
+                    <div class="contact-card">
+
+                        <h3>Envie uma mensagem</h3>
+
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags|default:'info' }}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+
+                        <form method="POST" action="#">
+                            {% csrf_token %}
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <label for="nome" class="form-label">Nome completo</label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="nome"
+                                        name="nome"
+                                        placeholder="Seu nome"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">E-mail</label>
+                                    <input
+                                        type="email"
+                                        class="form-control"
+                                        id="email"
+                                        name="email"
+                                        placeholder="seuemail@exemplo.com"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="assunto" class="form-label">Assunto</label>
+                                    <select class="form-select form-control" id="assunto" name="assunto" required>
+                                        <option value="" selected disabled>Selecione um assunto</option>
+                                        <option value="duvida">Dúvida geral</option>
+                                        <option value="pedido">Pedido</option>
+                                        <option value="produto">Informações sobre produto</option>
+                                        <option value="troca">Trocas e devoluções</option>
+                                        <option value="reclamacao">Reclamação</option>
+                                        <option value="outro">Outro assunto</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="mensagem" class="form-label">Mensagem</label>
+                                    <textarea
+                                        class="form-control"
+                                        id="mensagem"
+                                        name="mensagem"
+                                        placeholder="Escreva sua mensagem..."
+                                        required
+                                    ></textarea>
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="send-btn">
+                                        Enviar mensagem
+                                        <i class="fas fa-paper-plane ms-2"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
+
+                        <p class="text-secondary small mt-3 mb-0">
+                            O formulário ainda precisa ser conectado ao sistema de envio no Django.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <h5>VERRIS COMPANY</h5>
+                    <p class="small">
+                        Estilo, autenticidade e qualidade.
+                        Encontre os modelos que combinam contigo.
+                    </p>
+                </div>
+
+                <div class="col-md-2">
+                    <h5>Explorar</h5>
+                    <a href="{% url 'home' %}">Início</a>
+                    <a href="{% url 'produtos-list' %}">Produtos</a>
+                    <a href="{% url 'pagina' 'promocoes' %}">Promoções</a>
+                    <a href="{% url 'pagina' 'sobre' %}">Sobre nós</a>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Atendimento</h5>
+                    <a href="{% url 'pagina' 'contato' %}">Contato</a>
+                    <a href="{% url 'pagina' 'suporte' %}">Suporte</a>
+                    <a href="{% url 'pagina' 'termos' %}">Termos de Uso</a>
+                    <a href="{% url 'pagina' 'privacidade' %}">Privacidade</a>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Minha conta</h5>
+                    <a href="{% url 'pagina' 'perfil' %}">Meu perfil</a>
+                    <a href="{% url 'pagina' 'favoritos' %}">Favoritos</a>
+                    <a href="{% url 'carrinho' %}">Carrinho</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 Verris Company. Todos os direitos reservados.
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

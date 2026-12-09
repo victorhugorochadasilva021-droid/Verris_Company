@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termos de Uso | Verris Company</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #111827;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, .05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border: 2px solid #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            font-style: italic;
+            transform: skew(-8deg);
+            margin-right: 10px;
+            color: #111827;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-title {
+            color: #111827;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .logo-subtitle {
+            color: #6b7280;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-top: 4px;
+        }
+
+        .navbar .nav-link {
+            color: #374151;
+            font-weight: 600;
+        }
+
+        .navbar .nav-link:hover {
+            color: #006eff;
+        }
+
+        .page-header {
+            padding: 65px 15px 40px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .terms-section {
+            padding: 15px 0 75px;
+        }
+
+        .terms-content {
+            background: #fff;
+            border: 1px solid #e8edf5;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, .04);
+        }
+
+        .terms-content h2 {
+            font-size: 21px;
+            font-weight: 800;
+            margin: 32px 0 12px;
+        }
+
+        .terms-content h2:first-child {
+            margin-top: 0;
+        }
+
+        .terms-content p,
+        .terms-content li {
+            color: #596579;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .terms-content ul {
+            padding-left: 22px;
+        }
+
+        .updated {
+            display: inline-block;
+            background: #eaf2ff;
+            color: #006eff;
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .footer {
+            background: #111827;
+            color: #d1d5db;
+            padding: 45px 0 20px;
+        }
+
+        .footer h5 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .footer a {
+            color: #9ca3af;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .footer a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            margin-top: 30px;
+            padding-top: 18px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .terms-content {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <div class="logo-icon">V</div>
+                <div class="logo-text">
+                    <span class="logo-title">VERRIS</span>
+                    <span class="logo-subtitle">COMPANY</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'produtos-list' %}">Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'pagina' 'promocoes' %}">Promoções</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'carrinho' %}">
+                            <i class="fas fa-shopping-cart"></i> Carrinho
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- CABEÇALHO -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Termos de Uso</h1>
+            <p>
+                Conheça as condições gerais de utilização
+                da plataforma Verris Company.
+            </p>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO -->
+    <main class="terms-section">
+        <div class="container">
+
+            <article class="terms-content">
+
+                <span class="updated">
+                    <i class="fas fa-file-alt me-2"></i>
+                    Documento informativo
+                </span>
+
+                <p>
+                    Bem-vindo à Verris Company. Ao acessar e utilizar esta
+                    plataforma, o utilizador declara estar ciente das condições
+                    apresentadas nesta página. Recomendamos a leitura atenta
+                    de todas as informações.
+                </p>
+
+                <h2>1. Sobre a plataforma</h2>
+
+                <p>
+                    A Verris Company é uma plataforma de comércio eletrónico
+                    desenvolvida para apresentar produtos, permitir a consulta
+                    de informações e disponibilizar funcionalidades de navegação
+                    e organização de compras.
+                </p>
+
+                <h2>2. Utilização do site</h2>
+
+                <p>Ao utilizar a plataforma, o utilizador compromete-se a:</p>
+
+                <ul>
+                    <li>Fornecer informações verdadeiras nos formulários disponíveis.</li>
+                    <li>Utilizar as funcionalidades do site de forma adequada.</li>
+                    <li>Não tentar comprometer a segurança ou o funcionamento da plataforma.</li>
+                    <li>Não utilizar o site para atividades ilegais.</li>
+                    <li>Respeitar os direitos de propriedade intelectual aplicáveis.</li>
+                </ul>
+
+                <h2>3. Cadastro e conta</h2>
+
+                <p>
+                    Algumas funcionalidades poderão exigir a criação de uma conta.
+                    O utilizador será responsável pela veracidade das informações
+                    fornecidas e pela segurança das suas credenciais de acesso.
+                </p>
+
+                <p>
+                    A disponibilização efetiva de funcionalidades de cadastro,
+                    autenticação e gestão de conta depende da implementação
+                    correspondente na plataforma.
+                </p>
+
+                <h2>4. Produtos e informações</h2>
+
+                <p>
+                    As informações dos produtos, incluindo imagens, descrições,
+                    tamanhos e preços, são apresentadas para fins de consulta.
+                    A disponibilidade poderá variar conforme os dados registados
+                    na plataforma.
+                </p>
+
+                <p>
+                    A Verris Company procura manter as informações atualizadas,
+                    mas poderão ocorrer erros ou divergências que necessitem
+                    de correção.
+                </p>
+
+                <h2>5. Carrinho de compras</h2>
+
+                <p>
+                    O carrinho permite adicionar produtos, selecionar tamanhos,
+                    alterar quantidades e remover itens. A inclusão de um produto
+                    no carrinho não representa, por si só, a conclusão de uma compra.
+                </p>
+
+                <h2>6. Pagamentos e pedidos</h2>
+
+                <p>
+                    A conclusão de pedidos, processamento de pagamentos,
+                    confirmação de compras e acompanhamento de entregas dependem
+                    da implementação dos respetivos serviços.
+                </p>
+
+                <p>
+                    Enquanto essas funcionalidades não estiverem disponíveis,
+                    a plataforma não deve ser interpretada como um sistema
+                    de pagamento ou venda concluída.
+                </p>
+
+                <h2>7. Propriedade intelectual</h2>
+
+                <p>
+                    Os elementos visuais, textos, identidade gráfica, estrutura
+                    e demais conteúdos originais da plataforma estão sujeitos
+                    aos direitos aplicáveis de propriedade intelectual.
+                    A sua reprodução ou utilização indevida não é permitida.
+                </p>
+
+                <h2>8. Privacidade e proteção de dados</h2>
+
+                <p>
+                    O tratamento de informações pessoais deverá respeitar
+                    a legislação aplicável e as condições descritas na
+                    Política de Privacidade da plataforma.
+                </p>
+
+                <p>
+                    Para mais informações, consulte a
+                    <a href="{% url 'pagina' 'privacidade' %}" class="text-primary text-decoration-none fw-bold">
+                        Política de Privacidade
+                    </a>.
+                </p>
+
+                <h2>9. Disponibilidade do serviço</h2>
+
+                <p>
+                    A plataforma poderá passar por atualizações, manutenções
+                    ou alterações técnicas. Algumas funcionalidades poderão
+                    ficar temporariamente indisponíveis.
+                </p>
+
+                <h2>10. Alterações dos termos</h2>
+
+                <p>
+                    Estes termos poderão ser atualizados para refletir
+                    alterações na plataforma ou nas suas funcionalidades.
+                    Recomendamos consultar esta página periodicamente.
+                </p>
+
+                <h2>11. Contacto</h2>
+
+                <p>
+                    Para dúvidas relacionadas com estes termos, utilize
+                    a página de contacto da Verris Company.
+                </p>
+
+                <a href="{% url 'pagina' 'contato' %}"
+                    class="btn btn-primary rounded-3 mt-2">
+                    Entrar em contato
+                    <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+
+            </article>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <h5>VERRIS COMPANY</h5>
+                    <p class="small">
+                        Estilo, autenticidade e qualidade.
+                        Encontre os modelos que combinam contigo.
+                    </p>
+                </div>
+
+                <div class="col-md-2">
+                    <h5>Explorar</h5>
+                    <a href="{% url 'home' %}">Início</a>
+                    <a href="{% url 'produtos-list' %}">Produtos</a>
+                    <a href="{% url 'pagina' 'promocoes' %}">Promoções</a>
+                    <a href="{% url 'pagina' 'sobre' %}">Sobre nós</a>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Atendimento</h5>
+                    <a href="{% url 'pagina' 'contato' %}">Contato</a>
+                    <a href="{% url 'pagina' 'suporte' %}">Suporte</a>
+                    <a href="{% url 'pagina' 'termos' %}">Termos de Uso</a>
+                    <a href="{% url 'pagina' 'privacidade' %}">Privacidade</a>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Minha conta</h5>
+                    <a href="{% url 'pagina' 'perfil' %}">Meu perfil</a>
+                    <a href="{% url 'pagina' 'favoritos' %}">Favoritos</a>
+                    <a href="{% url 'carrinho' %}">Carrinho</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 Verris Company. Todos os direitos reservados.
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

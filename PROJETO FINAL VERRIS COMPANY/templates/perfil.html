@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - Verris Company</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --azul: #006eff;
+            --texto: #111827;
+            --cinza: #6b7280;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f5f7fb;
+            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a { text-decoration: none; }
+
+        .top-bar {
+            background: #05070b;
+            color: white;
+            text-align: center;
+            padding: 9px 15px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .top-bar span {
+            color: #48a5ff;
+            font-weight: 800;
+        }
+
+        .main-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.92);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(0,0,0,.07);
+        }
+
+        .navbar { min-height: 78px; }
+
+        .brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border: 2px solid #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            font-style: italic;
+            transform: skew(-8deg);
+            margin-right: 10px;
+            color: #111827;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-title {
+            color: #111827;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .logo-subtitle {
+            color: #6b7280;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-top: 4px;
+        }
+
+        .nav-link {
+            color: #202733 !important;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 7px;
+        }
+
+        .nav-link:hover,
+        .header-icons a:hover {
+            color: var(--azul) !important;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-icons a {
+            color: #111827;
+            font-size: 18px;
+        }
+
+        .page-header {
+            padding: 55px 0;
+            background:
+                radial-gradient(circle at 85% 30%, rgba(0,110,255,.25), transparent 30%),
+                linear-gradient(120deg, #030914, #0a1c38);
+            color: white;
+        }
+
+        .page-header span {
+            color: #58aaff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .page-header h1 {
+            font-size: 38px;
+            font-weight: 900;
+            margin-top: 12px;
+        }
+
+        .page-header p {
+            color: #aab8cd;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .profile-section { padding: 65px 0; }
+
+        .profile-card {
+            background: white;
+            border: 1px solid #e8edf4;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .profile-sidebar {
+            height: 100%;
+            padding: 30px 22px;
+            background: #fff;
+            border-right: 1px solid #edf0f5;
+        }
+
+        .profile-avatar {
+            width: 95px;
+            height: 95px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: #eaf3ff;
+            color: var(--azul);
+            font-size: 38px;
+        }
+
+        .profile-sidebar h3 {
+            text-align: center;
+            font-size: 17px;
+            font-weight: 900;
+        }
+
+        .profile-sidebar p {
+            text-align: center;
+            color: var(--cinza);
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-menu { margin-top: 30px; }
+
+        .profile-menu a,
+        .profile-menu button {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: #4b5563;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .profile-menu a:hover,
+        .profile-menu a.active,
+        .profile-menu button:hover {
+            background: #edf5ff;
+            color: var(--azul) !important;
+        }
+
+        .profile-content { padding: 35px; }
+
+        .content-title {
+            font-size: 23px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .content-description {
+            color: var(--cinza);
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        .form-control {
+            min-height: 45px;
+            border: 1px solid #e1e6ee;
+            border-radius: 8px;
+            font-size: 13px;
+            box-shadow: none !important;
+        }
+
+        .form-control:focus {
+            border-color: var(--azul);
+        }
+
+        .form-control:disabled {
+            background: #f5f7fb;
+        }
+
+        .primary-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: var(--azul);
+            color: white;
+            border: 0;
+            border-radius: 8px;
+            padding: 13px 22px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .primary-button:hover {
+            background: #0055cc;
+            color: white;
+        }
+
+        .section-divider {
+            border: 0;
+            border-top: 1px solid #edf0f5;
+            margin: 35px 0;
+        }
+
+        .section-subtitle {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .section-description {
+            color: var(--cinza);
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .notice {
+            padding: 16px;
+            background: #edf5ff;
+            border: 1px solid #d7e9ff;
+            border-radius: 9px;
+            color: #24558a;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 25px;
+        }
+
+        footer {
+            background: #05070b;
+            color: white;
+            padding: 60px 0 25px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .footer-description {
+            color: #9ca3af;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .footer-title {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li { margin-bottom: 10px; }
+
+        .footer-links a {
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover { color: #50a7ff; }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.08);
+            margin-top: 45px;
+            padding-top: 20px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        @media(max-width: 991px) {
+            .navbar-collapse { padding: 15px 0; }
+            .profile-sidebar {
+                border-right: 0;
+                border-bottom: 1px solid #edf0f5;
+            }
+        }
+
+        @media(max-width: 576px) {
+            .profile-content { padding: 22px 17px; }
+            .page-header h1 { font-size: 31px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        VERRIS COMPANY <span>•</span> SNEAKERS, ESTILO E QUALIDADE
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg">
+
+                <a href="{% url 'home' %}" class="brand">
+                    <div class="logo-icon">V</div>
+                    <div class="logo-text">
+                        <span class="logo-title">VERRIS</span>
+                        <span class="logo-subtitle">COMPANY</span>
+                    </div>
+                </a>
+
+                <button class="navbar-toggler border-0 shadow-none"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNav"
+                        aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'home' %}">Início</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'produtos-list' %}">Produtos</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'pagina' 'promocoes' %}">Promoções</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'pagina' 'sobre' %}">Sobre</a>
+                        </li>
+                    </ul>
+
+                    <div class="header-icons">
+                        <a href="{% url 'perfil' %}" title="Perfil">
+                            <i class="fa-solid fa-user"></i>
+                        </a>
+
+                        <a href="{% url 'pagina' 'favoritos' %}" title="Favoritos">
+                            <i class="fa-regular fa-heart"></i>
+                        </a>
+
+                        <a href="{% url 'carrinho' %}" title="Carrinho">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </nav>
+        </div>
+    </header>
+
+
+    <main>
+
+        <section class="page-header">
+            <div class="container">
+                <span>VERRIS COMPANY / ACCOUNT</span>
+                <h1>Meu perfil</h1>
+                <p>Consulte e organize as informações da sua conta.</p>
+            </div>
+        </section>
+
+
+        <section class="profile-section">
+            <div class="container">
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+                            {{ message }}
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert"
+                                    aria-label="Fechar"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+
+                <div class="profile-card">
+
+                    <div class="row g-0">
+
+                        <!-- MENU LATERAL -->
+
+                        <div class="col-lg-3">
+
+                            <aside class="profile-sidebar">
+
+                                <div class="profile-avatar">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+
+                                <h3>
+                                    {% if user.is_authenticated %}
+                                        {{ user.get_full_name|default:user.username }}
+                                    {% else %}
+                                        Visitante
+                                    {% endif %}
+                                </h3>
+
+                                <p>
+                                    {% if user.is_authenticated %}
+                                        {{ user.email|default:"Conta Verris" }}
+                                    {% else %}
+                                        Acesse sua conta para continuar
+                                    {% endif %}
+                                </p>
+
+
+                                <nav class="profile-menu">
+
+                                    <a href="{% url 'perfil' %}" class="active">
+                                        <i class="fa-regular fa-user"></i>
+                                        Meu perfil
+                                    </a>
+
+                                    <a href="{% url 'pagina' 'favoritos' %}">
+                                        <i class="fa-regular fa-heart"></i>
+                                        Favoritos
+                                    </a>
+
+                                    <a href="{% url 'carrinho' %}">
+                                        <i class="fa-solid fa-bag-shopping"></i>
+                                        Meu carrinho
+                                    </a>
+
+                                    <a href="{% url 'pagina' 'contato' %}">
+                                        <i class="fa-regular fa-envelope"></i>
+                                        Atendimento
+                                    </a>
+
+
+                                    {% if user.is_authenticated %}
+
+                                        <form method="POST" action="{% url 'logout' %}" class="m-0">
+                                            {% csrf_token %}
+
+                                            <button type="submit">
+                                                <i class="fa-solid fa-right-from-bracket"></i>
+                                                Sair da conta
+                                            </button>
+                                        </form>
+
+                                    {% else %}
+
+                                        <a href="{% url 'cadastro' %}">
+                                            <i class="fa-solid fa-user-plus"></i>
+                                            Criar conta
+                                        </a>
+
+                                        <a href="{% url 'login' %}">
+                                            <i class="fa-solid fa-right-to-bracket"></i>
+                                            Entrar
+                                        </a>
+
+                                    {% endif %}
+
+                                </nav>
+
+                            </aside>
+
+                        </div>
+
+
+                        <!-- CONTEÚDO DO PERFIL -->
+
+                        <div class="col-lg-9">
+
+                            <div class="profile-content">
+
+                                {% if user.is_authenticated %}
+
+                                    <h2 class="content-title">Informações da conta</h2>
+
+                                    <p class="content-description">
+                                        Atualize os dados associados ao seu perfil Verris Company.
+                                    </p>
+
+
+                                    <!-- FORMULÁRIO DE DADOS PESSOAIS -->
+
+                                    <form method="POST" action="{% url 'perfil' %}">
+
+                                        {% csrf_token %}
+
+                                        <input type="hidden" name="acao" value="atualizar_dados">
+
+                                        <div class="row g-4">
+
+                                            <div class="col-md-6">
+                                                <label class="form-label">Nome de usuário</label>
+
+                                                <input type="text"
+                                                       class="form-control"
+                                                       value="{{ user.username }}"
+                                                       disabled>
+                                            </div>
+
+
+                                            <div class="col-md-6">
+                                                <label class="form-label">E-mail</label>
+
+                                                <input type="email"
+                                                       name="email"
+                                                       class="form-control"
+                                                       value="{{ user.email }}"
+                                                       maxlength="254"
+                                                       required>
+                                            </div>
+
+
+                                            <div class="col-md-6">
+                                                <label class="form-label">Primeiro nome</label>
+
+                                                <input type="text"
+                                                       name="first_name"
+                                                       class="form-control"
+                                                       value="{{ user.first_name }}"
+                                                       maxlength="150"
+                                                       required>
+                                            </div>
+
+
+                                            <div class="col-md-6">
+                                                <label class="form-label">Sobrenome</label>
+
+                                                <input type="text"
+                                                       name="last_name"
+                                                       class="form-control"
+                                                       value="{{ user.last_name }}"
+                                                       maxlength="150">
+                                            </div>
+
+                                        </div>
+
+
+                                        <div class="mt-4">
+                                            <button type="submit" class="primary-button">
+                                                <i class="fa-solid fa-floppy-disk"></i>
+                                                Salvar alterações
+                                            </button>
+                                        </div>
+
+                                    </form>
+
+
+                                    <hr class="section-divider">
+
+
+                                    <!-- FORMULÁRIO DE ALTERAÇÃO DE SENHA -->
+
+                                    <h3 class="section-subtitle">Alterar senha</h3>
+
+                                    <p class="section-description">
+                                        Para proteger sua conta, informe sua senha atual antes de definir uma nova.
+                                    </p>
+
+
+                                    <form method="POST" action="{% url 'perfil' %}">
+
+                                        {% csrf_token %}
+
+                                        <input type="hidden" name="acao" value="alterar_senha">
+
+
+                                        <div class="row g-4">
+
+                                            <div class="col-12">
+                                                <label class="form-label">Senha atual</label>
+
+                                                <input type="password"
+                                                       name="senha_atual"
+                                                       class="form-control"
+                                                       autocomplete="current-password"
+                                                       required>
+                                            </div>
+
+
+                                            <div class="col-md-6">
+                                                <label class="form-label">Nova senha</label>
+
+                                                <input type="password"
+                                                       name="nova_senha"
+                                                       class="form-control"
+                                                       autocomplete="new-password"
+                                                       required>
+                                            </div>
+
+
+                                            <div class="col-md-6">
+                                                <label class="form-label">Confirmar nova senha</label>
+
+                                                <input type="password"
+                                                       name="confirmar_nova_senha"
+                                                       class="form-control"
+                                                       autocomplete="new-password"
+                                                       required>
+                                            </div>
+
+                                        </div>
+
+
+                                        <div class="mt-4">
+                                            <button type="submit" class="primary-button">
+                                                <i class="fa-solid fa-lock"></i>
+                                                Atualizar senha
+                                            </button>
+                                        </div>
+
+                                    </form>
+
+
+                                    <div class="notice">
+                                        <i class="fa-solid fa-circle-info me-1"></i>
+
+                                        Seus dados são armazenados na conta autenticada do Django.
+                                        O nome de usuário não pode ser alterado nesta página.
+                                    </div>
+
+
+                                {% else %}
+
+
+                                    <!-- VISITANTE -->
+
+                                    <div class="text-center py-4">
+
+                                        <div class="profile-avatar">
+                                            <i class="fa-solid fa-user-lock"></i>
+                                        </div>
+
+                                        <h3 class="fw-bold fs-5">Acesse sua conta</h3>
+
+                                        <p class="text-secondary small">
+                                            Entre ou crie uma conta para acessar seu perfil.
+                                        </p>
+
+                                        <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+
+                                            <a href="{% url 'cadastro' %}" class="primary-button">
+                                                <i class="fa-solid fa-user-plus"></i>
+                                                Criar conta
+                                            </a>
+
+                                            <a href="{% url 'login' %}"
+                                               class="btn btn-outline-primary btn-sm px-4 py-3">
+                                                <i class="fa-solid fa-right-to-bracket me-2"></i>
+                                                Entrar
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-logo">VERRIS</div>
+
+                    <p class="footer-description">
+                        Sneakers, estilo e qualidade. Encontre seu próximo par na Verris Company.
+                    </p>
+                </div>
+
+
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">LINKS</div>
+
+                    <ul class="footer-links">
+                        <li><a href="{% url 'home' %}">Início</a></li>
+                        <li><a href="{% url 'produtos-list' %}">Produtos</a></li>
+                        <li><a href="{% url 'pagina' 'promocoes' %}">Promoções</a></li>
+                        <li><a href="{% url 'pagina' 'sobre' %}">Sobre</a></li>
+                    </ul>
+                </div>
+
+
+                <div class="col-6 col-lg-2">
+                    <div class="footer-title">ATENDIMENTO</div>
+
+                    <ul class="footer-links">
+                        <li><a href="{% url 'pagina' 'contato' %}">Contato</a></li>
+                        <li><a href="{% url 'pagina' 'suporte' %}">Suporte</a></li>
+                        <li><a href="{% url 'pagina' 'termos' %}">Termos</a></li>
+                        <li><a href="{% url 'pagina' 'privacidade' %}">Privacidade</a></li>
+                    </ul>
+                </div>
+
+
+                <div class="col-lg-4">
+                    <div class="footer-title">CONTATO</div>
+
+                    <ul class="footer-links">
+                        <li>
+                            <a href="mailto:victorhugorochadasilva021@gmail.com">
+                                <i class="fa-solid fa-envelope me-2"></i>
+                                E-mail
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="tel:+5524992582209">
+                                <i class="fa-solid fa-phone me-2"></i>
+                                +55 (24) 99258-2209
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+
+            <div class="copyright">
+                © 2026 Verris Company. Todos os direitos reservados.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
