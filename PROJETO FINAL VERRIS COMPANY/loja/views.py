@@ -1,14 +1,16 @@
-
+from decimal import Decimal
+from django.db import transaction
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.utils.http import url_has_allowed_host_and_scheme
 
-from .models import Produto
+from .models import Produto, Pedido, ItemPedido
 
 
 # ==========================================
@@ -307,6 +309,44 @@ def detalhe_produto(request, produto_id):
 # CARRINHO
 # ==========================================
 
+def montar_itens_carrinho(request):
+    carrinho_sessao = request.session.get('carrinho', {})
+
+    produtos_carrinho = []
+    total = Decimal('0.00')
+    quantidade_total = 0
+
+    for chave, quantidade in carrinho_sessao.items():
+        try:
+            produto_id, tamanho = chave.split(':', 1)
+            quantidade = max(1, int(quantidade))
+        except (ValueError, TypeError):
+            continue
+
+        produto = Produto.objects.filter(
+            id=produto_id,
+            disponivel=True
+        ).first()
+
+        if produto is None:
+            continue
+
+        subtotal = produto.preco * quantidade
+
+        produtos_carrinho.append({
+            'produto': produto,
+            'tamanho': tamanho,
+            'quantidade': quantidade,
+            'subtotal': subtotal,
+            'chave': chave
+        })
+
+        total += subtotal
+        quantidade_total += quantidade
+
+    return produtos_carrinho, total, quantidade_total
+
+
 @require_POST
 def adicionar_carrinho(request, produto_id):
     produto = get_object_or_404(
@@ -340,39 +380,7 @@ def adicionar_carrinho(request, produto_id):
 
 
 def carrinho(request):
-    carrinho_sessao = request.session.get('carrinho', {})
-
-    produtos_carrinho = []
-    total = 0
-    quantidade_total = 0
-
-    for chave, quantidade in carrinho_sessao.items():
-        try:
-            produto_id, tamanho = chave.split(':', 1)
-            quantidade = max(1, int(quantidade))
-        except (ValueError, TypeError):
-            continue
-
-        produto = Produto.objects.filter(
-            id=produto_id,
-            disponivel=True
-        ).first()
-
-        if produto is None:
-            continue
-
-        subtotal = produto.preco * quantidade
-
-        produtos_carrinho.append({
-            'produto': produto,
-            'tamanho': tamanho,
-            'quantidade': quantidade,
-            'subtotal': subtotal,
-            'chave': chave
-        })
-
-        total += subtotal
-        quantidade_total += quantidade
+    produtos_carrinho, total, quantidade_total = montar_itens_carrinho(request)
 
     return render(request, 'carrinho.html', {
         'produtos_carrinho': produtos_carrinho,
@@ -423,11 +431,120 @@ def limpar_carrinho(request):
 
 
 # ==========================================
+# CHECKOUT E HISTÓRICO DE PEDIDOS
+# ==========================================
+
+@login_required(login_url='login')
+def checkout(request):
+    produtos_carrinho, total, quantidade_total = montar_itens_carrinho(request)
+
+    if not produtos_carrinho:
+        messages.warning(request, 'Seu carrinho está vazio.')
+        return redirect('carrinho')
+
+    dados_formulario = {
+        'nome_destinatario': request.user.get_full_name() or request.user.username,
+        'telefone': '',
+        'cep': '',
+        'endereco': '',
+        'numero': '',
+        'complemento': '',
+        'bairro': '',
+        'cidade': '',
+        'estado': '',
+        'observacoes': '',
+    }
+
+    if request.method == 'POST':
+        for campo in dados_formulario:
+            dados_formulario[campo] = request.POST.get(campo, '').strip()
+
+        dados_formulario['estado'] = dados_formulario['estado'].upper()
+
+        campos_obrigatorios = [
+            'nome_destinatario',
+            'telefone',
+            'cep',
+            'endereco',
+            'numero',
+            'bairro',
+            'cidade',
+            'estado',
+        ]
+
+        if any(not dados_formulario[campo] for campo in campos_obrigatorios):
+            messages.error(
+                request,
+                'Preencha todos os campos obrigatórios do endereço de entrega.'
+            )
+        elif len(dados_formulario['estado']) != 2:
+            messages.error(
+                request,
+                'Informe a sigla do estado com 2 letras (ex.: RJ, SP).'
+            )
+        else:
+            with transaction.atomic():
+                pedido = Pedido.objects.create(
+                    usuario=request.user,
+                    nome_destinatario=dados_formulario['nome_destinatario'],
+                    telefone=dados_formulario['telefone'],
+                    cep=dados_formulario['cep'],
+                    endereco=dados_formulario['endereco'],
+                    numero=dados_formulario['numero'],
+                    complemento=dados_formulario['complemento'],
+                    bairro=dados_formulario['bairro'],
+                    cidade=dados_formulario['cidade'],
+                    estado=dados_formulario['estado'],
+                    valor_total=total,
+                    observacoes=dados_formulario['observacoes'],
+                )
+
+                for item in produtos_carrinho:
+                    ItemPedido.objects.create(
+                        pedido=pedido,
+                        produto=item['produto'],
+                        nome_produto=item['produto'].nome,
+                        tamanho=item['tamanho'],
+                        quantidade=item['quantidade'],
+                        preco_unitario=item['produto'].preco,
+                        subtotal=item['subtotal'],
+                    )
+
+            request.session['carrinho'] = {}
+            request.session.modified = True
+
+            messages.success(
+                request,
+                f'Pedido #{pedido.id} realizado com sucesso! Acompanhe o status abaixo.'
+            )
+            return redirect('meus_pedidos')
+
+    return render(request, 'checkout.html', {
+        'produtos_carrinho': produtos_carrinho,
+        'total': total,
+        'quantidade_total': quantidade_total,
+        'dados': dados_formulario,
+    })
+
+
+@login_required(login_url='login')
+def meus_pedidos(request):
+    pedidos = Pedido.objects.filter(
+        usuario=request.user
+    ).prefetch_related('itens')
+
+    return render(request, 'meus_pedidos.html', {
+        'pedidos': pedidos
+    })
+
+
+# ==========================================
 # DEMAIS PÁGINAS
 # ==========================================
 
 def pagina(request, nome):
     paginas = {
+        'favoritos': 'favoritos.html',
         'promocoes': 'promocoes.html',
         'sobre': 'sobre.html',
         'blog': 'blog.html',

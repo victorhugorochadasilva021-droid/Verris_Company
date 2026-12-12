@@ -46,6 +46,10 @@ urlpatterns = [
     ),
     path('limpar-carrinho/', views.limpar_carrinho, name='limpar_carrinho'),
 
+    # Checkout e Pedidos
+    path('checkout/', views.checkout, name='checkout'),
+    path('meus-pedidos/', views.meus_pedidos, name='meus_pedidos'),
+
     # Demais páginas (deixar por último)
     path('<str:nome>/', views.pagina, name='pagina'),
 ]
